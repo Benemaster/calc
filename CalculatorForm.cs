@@ -6,13 +6,14 @@ namespace Calculator
 {
     public class CalculatorForm : Form
     {
-        private TextBox displayBox = null!;
+        private TextBox displayBox;
         private string operation = "";
         private double firstOperand = 0;
         private bool isNewInput = true;
 
         public CalculatorForm()
         {
+            displayBox = new TextBox();
             InitializeComponents();
         }
 
@@ -26,15 +27,12 @@ namespace Calculator
             this.StartPosition = FormStartPosition.CenterScreen;
 
             // Display box
-            displayBox = new TextBox
-            {
-                Location = new Point(20, 20),
-                Size = new Size(240, 40),
-                Font = new Font("Arial", 16, FontStyle.Bold),
-                TextAlign = HorizontalAlignment.Right,
-                ReadOnly = true,
-                Text = "0"
-            };
+            displayBox.Location = new Point(20, 20);
+            displayBox.Size = new Size(240, 40);
+            displayBox.Font = new Font("Arial", 16, FontStyle.Bold);
+            displayBox.TextAlign = HorizontalAlignment.Right;
+            displayBox.ReadOnly = true;
+            displayBox.Text = "0";
             this.Controls.Add(displayBox);
 
             // Button layout
